@@ -370,26 +370,10 @@ QScrollBar::add-page:vertical {
                 <number>0</number>
                </property>
                <item>
-                <widget class="QLabel" name="label_5">
-                 <property name="styleSheet">
-                  <string notr="true">QLabel{
-	font-size:30px;
-	font-weight: bold;
-};</string>
-                 </property>
-                 <property name="text">
-                  <string/>
-                 </property>
-                 <property name="alignment">
-                  <set>Qt::AlignBottom|Qt::AlignRight|Qt::AlignTrailing</set>
-                 </property>
-                </widget>
-               </item>
-               <item>
                 <widget class="QLabel" name="label_2">
                  <property name="styleSheet">
                   <string notr="true">QLabel{
-	font-size:100px;
+	font-size:50px;
 	font-weight: bold;
 };</string>
                  </property>
@@ -692,7 +676,7 @@ QPushButton:pressed {
 }</string>
         </property>
         <property name="text">
-         <string>One Time Any</string>
+         <string>One Of Any</string>
         </property>
        </widget>
       </item>
@@ -780,7 +764,7 @@ QPushButton:pressed {
 }</string>
         </property>
         <property name="text">
-         <string>10 Times</string>
+         <string>One Of Each Group</string>
         </property>
        </widget>
       </item>
@@ -824,7 +808,7 @@ QPushButton:pressed {
 }</string>
         </property>
         <property name="text">
-         <string>More</string>
+         <string>Every Goup Takes One</string>
         </property>
        </widget>
       </item>

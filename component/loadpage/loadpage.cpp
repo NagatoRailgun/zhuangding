@@ -64,11 +64,11 @@ void LoadPage::loadClassSlot()
     classBottonList.clear();
     row = 0,col = 0;
     for(int i = 0;i<classIds.count();i++){
-        ClassClass classData = serviceStudent->getClassData(classIds[i]);
+        ClassClass classData = serviceStudent->getClass(classIds[i]);
         ClassWidget * classItem = new ClassWidget(ui->widget);
         classItem->loadClassData(classData);
         connect(classItem,&ClassWidget::clicksignal,this,[=](int classId){
-            ClassClass selectedClassData = serviceStudent->getClassData(classId);
+            ClassClass selectedClassData = serviceStudent->getClass(classId);
             nowSelectedClassId = classId;
             for(int i = 0;i<classBottonList.count();i++){
                 if(!classBottonList[i]->checkId(classId)){

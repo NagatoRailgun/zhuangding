@@ -5,6 +5,7 @@ StudentClass::StudentClass()
     setStudentId(0);
     setStudentShowId(1);
     setClassId(0);
+    setStudentName("");
     setStudentGender(GENDER_STATUS_MALE);
     setSelectLevel(1);
     setSelectedTimes(0);
@@ -43,7 +44,7 @@ void StudentClass::setStudentGender(int gender){
     }
 }
 
-void StudentClass::setSelectedDateime(QDateTime time)
+void StudentClass::setSelectedDatetime(QDateTime time)
 {
     selectedDatetime = time;
 }

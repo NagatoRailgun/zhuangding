@@ -17,14 +17,12 @@ public:
     void beforeCloseService() override;
     const int getNowClassId();
     const int getNowStudentNum();
-    const QString getNowClassName();
     int getClassIdByName(QString className);
     QList<int> getAllClassId();
-    ClassClass getClassData(int classId);
+    ClassClass getClass(int classId);
     QList<int> getNowStudentId(bool(*check)(StudentClass) = nullptr);
     QList<QString> getNowClassStudentName();
-    QString getStudentName(int studentId);
-    int getStudentShowId(int studentId);
+    StudentClass getStudent(int studentId);
     int getFreeClassId();
     int getFreeStudentId();
     void addClass(ClassClass newClass,QList<StudentClass>newStudent);
@@ -34,7 +32,6 @@ public:
     QString getAllDataToJson();
     bool checkClassEmpty();
     void countSelect(int studentId);
-    StudentClass getStudentDataById(int studentId);
     bool checkStudentExist(int studentId);
     void setNowClassIdWithOtherService(int classId);
 private:

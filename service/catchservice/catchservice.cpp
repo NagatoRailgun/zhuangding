@@ -54,7 +54,7 @@ void CatchService::beforeCloseService(){
 void CatchService::cleanWaitingData()
 {
     qDebug()<<"["<<serviceName<<"]"<<tr("clean waiting data");
-    moreCatchflag = 0;
+    moreCatchflag = false;
     selectedStudentIdList.clear();
     nowSelectedStudentIdList.clear();
 
@@ -75,7 +75,7 @@ void CatchService::catch1Time()
     int rnum;
     int nStudentNum;
 
-    moreCatchflag = 0;
+    moreCatchflag = false;
     nowSelectedStudentIdList.clear();
     nStudentNum = StudentService::getInstance()->getNowStudentNum();
     studentIdPool = makeStudentIdPool(false);
@@ -101,7 +101,7 @@ void CatchService::catch1TimeRepeatless()
     int rnum;
     int nStudentNum;
 
-    moreCatchflag = 0;
+    moreCatchflag = false;
     nowSelectedStudentIdList.clear();
     nStudentNum = StudentService::getInstance()->getNowStudentNum();
     if(!nStudentNum){
@@ -136,7 +136,7 @@ void CatchService::catch10Times()
     int rnum;
     int nStudentNum;
 
-    moreCatchflag = 0;
+    moreCatchflag = false;
     nowSelectedStudentIdList.clear();
     nStudentNum = StudentService::getInstance()->getNowStudentNum();
     studentIdPool = makeStudentIdPool(false);
@@ -174,7 +174,7 @@ void CatchService::catchMoreStart()
     if(!moreCatchflag){
         studentIdPool = makeStudentIdPool(false);
         nowSelectedStudentIdList.clear();
-        moreCatchflag = 1;
+        moreCatchflag = true;
         qDebug()<<"["<<serviceName<<"]"<<tr("more catch started");
     }
     if(!studentIdPool.count()){
@@ -212,7 +212,7 @@ void CatchService::catchMoreEnd()
     if(moreCatchflag){
         nowSelectedStudentIdList.clear();
         qDebug()<<"["<<serviceName<<"]"<<tr("more catch ended");
-        moreCatchflag = 0;
+        moreCatchflag = false;
     }
 }
 
@@ -251,7 +251,7 @@ QList<int> CatchService::makeStudentIdPool(bool needCatchTimesCheckFlag)
     QList<CatchWeight> selectWeightList;
     QList<CatchWeight> levelWeightList;
     for(int i = 0;i<pool.count();i++){
-        StudentClass data = StudentService::getInstance()->getStudentDataById(pool[i]);
+        StudentClass data = StudentService::getInstance()->getStudent(pool[i]);
         if(opt.getGender()==OptionClass::GENDER_TYPE_MALE && data.getStudentGender() != StudentClass::GENDER_STATUS_MALE){
             pool.removeAt(i);
             i--;
@@ -272,13 +272,13 @@ QList<int> CatchService::makeStudentIdPool(bool needCatchTimesCheckFlag)
     }
     //计算权重
     for(int i = 0;i<pool.count();i++){
-        StudentClass data = StudentService::getInstance()->getStudentDataById(pool[i]);
+        StudentClass data = StudentService::getInstance()->getStudent(pool[i]);
         makeWeightListWeight(selectWeightList,data.getSelectedTimes(),data.getSelectedTimes());
         makeWeightListWeight(levelWeightList,data.getSelectLevel(),data.getSelectedTimes());
     }
     //抽取次数越多被抽次数越少、优先级越高的学生抽中概率越大
     for(int i = 0;i<pool.count();i++){
-        StudentClass data = StudentService::getInstance()->getStudentDataById(pool[i]);
+        StudentClass data = StudentService::getInstance()->getStudent(pool[i]);
         if(opt.getCountPriority()==OptionClass::PRIORITY_TYPE_ABLE){
             makeWeightPool(pool2,selectWeightList,data.getStudentId(),data.getSelectedTimes());
         }
@@ -342,8 +342,9 @@ QList<CatchService::SelectStudentData> CatchService::getSelectedStudentList()
 CatchService::SelectStudentData CatchService::makeCatchStudentData(int studentId,QList<int>idPool)
 {
     SelectStudentData data;
+    StudentClass student = StudentService::getInstance()->getStudent(studentId);
     data.studentId = studentId;
-    data.name = StudentService::getInstance()->getStudentName(studentId);
+    data.name = student.getStudentName();
     data.chance = countChance(studentId,idPool);
     return data;
 }

@@ -37,7 +37,7 @@ void OptionPage::loadClassComboBoxSlot()
     QList<int>classIds = serviceStudent->getAllClassId();
     ui->comboBox->clear();
     for(int i = 0;i<classIds.count();i++){
-        ClassClass classData = serviceStudent->getClassData(classIds[i]);
+        ClassClass classData = serviceStudent->getClass(classIds[i]);
         ui->comboBox->addItem(classData.getClassName(),classData.getClassId());
         if(classData.getSelected()){
             selectIdx = i;

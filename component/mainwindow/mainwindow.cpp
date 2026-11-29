@@ -4,6 +4,7 @@
 #include "studentservice/studentservice.h"
 #include "catchservice/catchservice.h"
 #include "catchnumberservice/catchnumberservice.h"
+#include "groupservice/groupservice.h"
 #include "loadservice/loadservice.h"
 #include "fileservice/fileservice.h"
 #include "histroyservice/histroyservice.h"
@@ -46,6 +47,7 @@ void MainWindow::initService()
 {
     serviceList.append(OptionService::getInstance());
     serviceList.append(StudentService::getInstance());
+    serviceList.append(GroupService::getInstance());
     serviceList.append(CatchService::getInstance());  
     serviceList.append(CatchNumberService::getInstance());
     serviceList.append(LoadService::getInstance());
@@ -125,7 +127,9 @@ void MainWindow::connectSignal()
 
 void MainWindow::loadClassDataSlot()
 {
-    ui->label->setText(StudentService::getInstance()->getNowClassName());
+    int classId = StudentService::getInstance()->getNowClassId();
+    ClassClass nowClass = StudentService::getInstance()->getClass(classId);
+    ui->label->setText(nowClass.getClassName());
     ui->label_2->setText("("+QString::number(StudentService::getInstance()->getNowStudentNum())+tr(" Num")+")");
 }
 

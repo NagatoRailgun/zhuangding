@@ -105,7 +105,7 @@ QList<int> StudentService::getAllClassId()
     return ids;
 }
 
-ClassClass StudentService::getClassData(int classId)
+ClassClass StudentService::getClass(int classId)
 {
     ClassClass data;
     for(int i = 0;i<classList.count();i++){
@@ -115,16 +115,6 @@ ClassClass StudentService::getClassData(int classId)
         }
     }
     return data;
-}
-
-const QString StudentService::getNowClassName()
-{
-    for(int i = 0;i<classList.count();i++){
-        if(classList[i].getClassId() == nowClassId){
-            return classList[i].getClassName();
-        }
-    }
-    return tr("Unselected");
 }
 
 int StudentService::getClassIdByName(QString className)
@@ -216,24 +206,15 @@ QList<QString> StudentService::getNowClassStudentName()
     return list;
 }
 
-QString StudentService::getStudentName(int studentId)
+StudentClass StudentService::getStudent(int studentId)
 {
+    StudentClass student;
     for(int i = 0;i<studentList.count();i++){
         if(studentList[i].getStudentId() == studentId){
-            return studentList[i].getStudentName();
+            return studentList[i];
         }
     }
-    return "";
-}
-
-int StudentService::getStudentShowId(int studentId)
-{
-    for(int i = 0;i<studentList.count();i++){
-        if(studentList[i].getStudentId() == studentId){
-            return studentList[i].getStudentShowId();
-        }
-    }
-    return -1;
+    return student;
 }
 
 void StudentService::addClass(ClassClass newClass,QList<StudentClass>newStudent)
@@ -396,7 +377,7 @@ void StudentService::loadFileData()
         studentItem.setSelectLevel(obj["selectLevel"].toInt());
         studentItem.setStudentGender(obj["studentGender"].toInt());
         studentItem.setStudentName(obj["studentName"].toString());
-        studentItem.setSelectedDateime(QDateTime::fromString(obj["selectedDatetime"].toString(),"yyyy-MM-dd hh:mm:ss"));
+        studentItem.setSelectedDatetime(QDateTime::fromString(obj["selectedDatetime"].toString(),"yyyy-MM-dd hh:mm:ss"));
         studentList.push_back(studentItem);
     }
     qDebug()<<"["<<serviceName<<"]"<<tr("load ")<<studentList.count()<<tr(" student from json data");
@@ -419,21 +400,10 @@ void StudentService::countSelect(int studentId)
     for (int i = 0; i < studentList.count(); ++i) {
         if(studentList[i].getStudentId() == studentId){
             studentList[i].setSelectedTimes(studentList[i].getSelectedTimes()+1);
-            studentList[i].setSelectedDateime(QDateTime::currentDateTime());
+            studentList[i].setSelectedDatetime(QDateTime::currentDateTime());
             break;
         }
     }
-}
-
-StudentClass StudentService::getStudentDataById(int studentId)
-{
-    StudentClass data;
-    for (int i = 0; i < studentList.count(); ++i) {
-        if(studentList[i].getStudentId() == studentId){
-            return studentList[i];
-        }
-    }
-    return data;
 }
 
 void StudentService::loadTestClass()

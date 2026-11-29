@@ -66,6 +66,9 @@ set(PROJECT_SOURCES
         #学生服务
         service/studentservice/studentservice.h
         service/studentservice/studentservice.cpp
+        #小组服务
+        service/groupservice/groupservice.h
+        service/groupservice/groupservice.cpp
         #读取Excel服务
         service/loadservice/loadservice.h
         service/loadservice/loadservice.cpp
@@ -85,6 +88,9 @@ set(PROJECT_SOURCES
         #学生类
         class/studentclass/studentclass.h
         class/studentclass/studentclass.cpp
+        #小组学生类
+        class/studentclass2/studentclass2.h
+        class/studentclass2/studentclass2.cpp
         #选项设置类
         class/optionclass/optionclass.h
         class/optionclass/optionclass.cpp

@@ -1,3 +1,4 @@
+#include<QRandomGenerator>
 #include "numberpage.h"
 #include "ui_numberpage.h"
 
@@ -20,11 +21,15 @@ void NumberPage::initService()
 {
     serviceStudent = StudentService::getInstance();
     serviceCatchNumber = CatchNumberService::getInstance();
+    serviceGroup = GroupService::getInstance();
 }
 
 void NumberPage::connectSignal()
 {
-
+    connect(serviceStudent,SIGNAL(signalNowClassChange(int)),this,SLOT(signalNowClassChangeSlot(int)));
+    connect(serviceCatchNumber,SIGNAL(signalCatchStudent(int,int)),this,SLOT(signalCatchStudentSlot(int,int)));
+    connect(serviceCatchNumber,SIGNAL(signalCatchStudentAdd(int)),this,SLOT(signalCatchStudentAddSlot(int)));
+    connect(&timer,SIGNAL(timeout()),this,SLOT(showNameSlot()));
 }
 
 void NumberPage::signalNowClassChangeSlot(int classId)
@@ -32,17 +37,105 @@ void NumberPage::signalNowClassChangeSlot(int classId)
     if(classId<0){
         return;
     }
-    loadStudentNumber();
+    loadStudent();
 }
 
-void NumberPage::loadStudentNumber()
+void NumberPage::loadStudent()
 {
     int studentId = serviceCatchNumber->getLastCatchStudentId();
     if(studentId<0){
         ui->label_2->setText(tr("Nobody"));
     }else{
         selectedStudentId = studentId;
-        ui->label_5->setText(tr("No.")+QString::number(serviceStudent->getStudentShowId(selectedStudentId))+tr(" "));
-        ui->label_2->setText(serviceStudent->getStudentName(selectedStudentId));
+        StudentClass2 student = serviceGroup->getStudent(selectedStudentId);
+        ui->label_2->setText(student.getStudentName());
+    }
+}
+
+void NumberPage::on_pushButton_clicked()
+{
+    setStudent();
+    serviceCatchNumber->catch1Time();
+}
+
+
+void NumberPage::on_pushButton_4_clicked()
+{
+    setStudent();
+}
+
+
+void NumberPage::on_pushButton_2_clicked()
+{
+    setStudent();
+}
+
+
+void NumberPage::on_pushButton_3_clicked()
+{
+    setStudent();
+}
+
+void NumberPage::setStudent()
+{
+    serviceGroup->setStudent(ui->lineEdit->text().toInt(),ui->lineEdit_2->text().toInt());
+}
+
+void NumberPage::signalCatchStudentSlot(int pos,int studentId)
+{
+    showNum = 0;
+    selectedStudentPos = pos;
+    selectedStudentId = studentId;
+    if(pos){
+        timer.start(1000);
+    }else{
+        timer.start(20);
+    }
+}
+
+void NumberPage::showNameSlot()
+{
+    int rnum;
+    int nStudentNum;
+    nStudentNum = StudentService::getInstance()->getNowStudentNum();
+    QList<int>studentIdPool = StudentService::getInstance()->getNowStudentId();
+    if(selectedStudentPos){
+        timer.setInterval(20);
+    }
+    showNum++;
+    if(showNum>20){
+        timer.stop();
+        StudentClass2 student = serviceGroup->getStudent(selectedStudentId);
+        ui->label_2->setText(student.getStudentName());
+        serviceCatchNumber->addSelectStudentToList(selectedStudentPos);
+        return;
+    }
+    rnum = QRandomGenerator::global()->bounded(0,nStudentNum);
+    StudentClass2 student = serviceGroup->getStudent(studentIdPool[rnum]);
+    ui->label_2->setText(student.getStudentName());
+}
+
+void NumberPage::signalCatchStudentAddSlot(int)
+{
+    QString text;
+    QList<CatchNumberService::SelectStudentData> data = serviceCatchNumber->getSelectedStudentList();
+    for(int i = 0;i<nameList.count();i++){
+        delete nameList[i];
+        nameList.removeAt(i);
+        i--;
+    }
+    for(int i = data.count()-1; i>=0; i--){
+        CatchNameWidget * nameWidget = new CatchNameWidget(ui->widget_6);
+        ui->widget_6->layout()->addWidget(nameWidget);
+        nameWidget->setName(data[i].name);
+        nameWidget->setChance(data[i].chance);
+        nameList.push_back(nameWidget);
+    }
+    for(int i = 0;i<nameList.count();i++){
+        if(i == 0){
+            nameList[i]->setColor(true);
+        }else{
+            nameList[i]->setColor(false);
+        }
     }
 }

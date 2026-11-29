@@ -40,7 +40,7 @@ public:
     int getLastCatchStudentId();
 private:
     static CatchService * instance;
-    int  moreCatchflag = 0;
+    bool  moreCatchflag = false;
     QList<SelectStudentData>selectedStudentIdList;
     QList<SelectStudentData>nowSelectedStudentIdList;
     QList<int>studentIdPool;//多次抽取池

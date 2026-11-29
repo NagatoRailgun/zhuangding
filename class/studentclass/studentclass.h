@@ -19,7 +19,7 @@ public:
     void setStudentName(QString name);
     void setStudentGender(GENDER_STATUS gender);
     void setStudentGender(int gender);
-    void setSelectedDateime(QDateTime time);
+    void setSelectedDatetime(QDateTime time);
     void setSelectedTimes(int times);
     void setSelectLevel(int level);
     const int getStudentId();

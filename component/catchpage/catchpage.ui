@@ -809,7 +809,7 @@ QPushButton:pressed {
 }</string>
         </property>
         <property name="text">
-         <string>One Time Any</string>
+         <string>One Of Any</string>
         </property>
        </widget>
       </item>

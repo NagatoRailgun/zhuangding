@@ -91,14 +91,16 @@ void CatchPage::showNameSlot()
     showNum++;
     if(showNum>20){
         timer.stop();
-        ui->label_5->setText(tr("No.")+QString::number(serviceStudent->getStudentShowId(selectedStudentId))+tr(" "));
-        ui->label_2->setText(serviceStudent->getStudentName(selectedStudentId));
+        StudentClass student = serviceStudent->getStudent(selectedStudentId);
+        ui->label_5->setText(tr("No.")+QString::number(student.getStudentShowId())+tr(" "));
+        ui->label_2->setText(student.getStudentName());
         serviceCatch->addSelectStudentToList(selectedStudentPos);
         return;
     }
     rnum = QRandomGenerator::global()->bounded(0,nStudentNum);
-    ui->label_5->setText(tr("No.")+QString::number(serviceStudent->getStudentShowId(studentIdPool[rnum]))+tr(" "));
-    ui->label_2->setText(serviceStudent->getStudentName(studentIdPool[rnum]));
+    StudentClass student = serviceStudent->getStudent(studentIdPool[rnum]);
+    ui->label_5->setText(tr("No.")+QString::number(student.getStudentShowId())+tr(" "));
+    ui->label_2->setText(student.getStudentName());
 }
 
 void CatchPage::showOptionSlot()
@@ -135,8 +137,9 @@ void CatchPage::loadStudentName()
         ui->label_2->setText(tr("Nobody"));
     }else{
         selectedStudentId = studentId;
-        ui->label_5->setText(tr("No.")+QString::number(serviceStudent->getStudentShowId(selectedStudentId))+tr(" "));
-        ui->label_2->setText(serviceStudent->getStudentName(selectedStudentId));
+        StudentClass student = serviceStudent->getStudent(selectedStudentId);
+        ui->label_5->setText(tr("No.")+QString::number(student.getStudentShowId())+tr(" "));
+        ui->label_2->setText(student.getStudentName());
     }
 }
 

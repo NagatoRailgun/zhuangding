@@ -75,7 +75,7 @@ QList<StudentClass> HistroyService::getHistroyData(DATA_TYPE type)
         });
     }
     for(int i = 0;i<students.count();i++){
-        data.push_back(StudentService::getInstance()->getStudentDataById(students[i]));
+        data.push_back(StudentService::getInstance()->getStudent(students[i]));
     }
     return data;
 }
