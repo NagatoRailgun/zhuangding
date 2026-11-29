@@ -18,16 +18,21 @@ public:
     int getAllStudentNum();
     int getGroupNum();
     int getStudentNum();
-    QList<int> getStudentIds(bool(*check)(StudentClass2) = nullptr);
+    QList<int> getStudentIds(std::function<bool(StudentClass2)>check = nullptr);
     StudentClass2 getStudent(int studentId);
     void countSelect(int studentId);
+    QString getAllDataToJson();
+    void afterChangeClass();
 private:
     static GroupService * instance;
     QList<StudentClass2> studentList;
-    int groupNum;
-    int studentNum;
+    int groupNum = -1;
+    int studentNum = -1;
 private:
     explicit GroupService(QObject *parent = nullptr);
+    QString updateFileData(int classId,int groupNum,int studentNum);
+    void loadFileData(int & groupNum,int & studentNum);
 signals:
+    void signalLoadGoup(int groupNum,int studentNum);
 };
 #endif // GROUPSERVICE_H

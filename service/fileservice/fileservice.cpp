@@ -5,6 +5,7 @@
 #include "studentservice/studentservice.h"
 #include "optionservice/optionservice.h"
 #include "catchservice/catchservice.h"
+#include "groupservice/groupservice.h"
 
 FileService::FileService(QObject *parent)
     : BasicService{parent}
@@ -50,6 +51,7 @@ void FileService::saveAllData()
     saveData();//保存统计数据
     saveOption();//保存设置数据
     saveCatch();//保存抓取数据
+    saveGroup();//保存小组抓取数据
 }
 
 void FileService::deleteCatch(int classId)
@@ -74,6 +76,12 @@ void FileService::saveCatch()
 {
     QString data = CatchService::getInstance()->getAllDataToJson();
     saveDataToFile(data,"catchdata",data.isEmpty()||data=="");
+}
+
+void FileService::saveGroup()
+{
+    QString data = GroupService::getInstance()->getAllDataToJson();
+    saveDataToFile(data,"groupdata",data.isEmpty()||data=="");
 }
 
 void FileService::saveDataToFile(QString dataJsonString,QString fileName,bool isEmpty)
@@ -120,6 +128,11 @@ QByteArray FileService::loadOption()
 QByteArray FileService::loadCatch()
 {
     return loadDataFromFile("catchdata");
+}
+
+QByteArray FileService::loadGroup()
+{
+    return loadDataFromFile("groupdata");
 }
 
 QByteArray FileService::loadDataFromFile(QString fileName){

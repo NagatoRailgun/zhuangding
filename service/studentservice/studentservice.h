@@ -20,7 +20,7 @@ public:
     int getClassIdByName(QString className);
     QList<int> getAllClassId();
     ClassClass getClass(int classId);
-    QList<int> getNowStudentId(bool(*check)(StudentClass) = nullptr);
+    QList<int> getNowStudentId(std::function<bool(StudentClass)>check = nullptr);
     QList<QString> getNowClassStudentName();
     StudentClass getStudent(int studentId);
     int getFreeClassId();

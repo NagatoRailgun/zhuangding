@@ -73,19 +73,16 @@ int CatchService::getLastCatchStudentId()
 void CatchService::catch1Time()
 {
     int rnum;
-    int nStudentNum;
 
     moreCatchflag = false;
     nowSelectedStudentIdList.clear();
-    nStudentNum = StudentService::getInstance()->getNowStudentNum();
-    studentIdPool = makeStudentIdPool(false);
-    if(!nStudentNum){
+    if(!StudentService::getInstance()->getNowStudentNum()){
         qDebug()<<"["<<serviceName<<"]"<<tr("no student");
         return;
     }
+    studentIdPool = makeStudentIdPool(true);
     qDebug()<<"["<<serviceName<<"]"<<tr("1 time catch started");
     rnum = QRandomGenerator::global()->bounded(0,studentIdPool.count());
-    qDebug()<<"["<<serviceName<<"]"<<tr("now student total:")<<nStudentNum;
     qDebug()<<"["<<serviceName<<"]"<<tr("make random number:")<<rnum;
     SelectStudentData catchData = makeCatchStudentData(studentIdPool[rnum],studentIdPool);
     nowSelectedStudentIdList.push_back(catchData);
@@ -99,18 +96,16 @@ void CatchService::catch1Time()
 void CatchService::catch1TimeRepeatless()
 {
     int rnum;
-    int nStudentNum;
 
     moreCatchflag = false;
     nowSelectedStudentIdList.clear();
-    nStudentNum = StudentService::getInstance()->getNowStudentNum();
-    if(!nStudentNum){
+    if(!StudentService::getInstance()->getNowStudentNum()){
         qDebug()<<"["<<serviceName<<"]"<<tr("no student");
         return;
     }
     if(!studentIdPool2.count()){
         //抽光就重新补充
-        studentIdPool2 = makeStudentIdPool(false);
+        studentIdPool2 = makeStudentIdPool(true);
     }
     if(!studentIdPool2.count()){
         qDebug()<<"["<<serviceName<<"]"<<tr("no student");
@@ -118,7 +113,6 @@ void CatchService::catch1TimeRepeatless()
     }
     qDebug()<<"["<<serviceName<<"]"<<tr("1 time repeatless catch started");
     rnum = QRandomGenerator::global()->bounded(0,studentIdPool2.count());
-    qDebug()<<"["<<serviceName<<"]"<<tr("now student total:")<<nStudentNum;
     qDebug()<<"["<<serviceName<<"]"<<tr("make random number:")<<rnum;
     SelectStudentData catchData = makeCatchStudentData(studentIdPool2[rnum],studentIdPool2);
     nowSelectedStudentIdList.push_back(catchData);
@@ -134,12 +128,10 @@ void CatchService::catch1TimeRepeatless()
 void CatchService::catch10Times()
 {
     int rnum;
-    int nStudentNum;
 
     moreCatchflag = false;
     nowSelectedStudentIdList.clear();
-    nStudentNum = StudentService::getInstance()->getNowStudentNum();
-    studentIdPool = makeStudentIdPool(false);
+    studentIdPool = makeStudentIdPool(true);
     if(!studentIdPool.count()){
         qDebug()<<"["<<serviceName<<"]"<<tr("no student");
         return;
@@ -147,7 +139,6 @@ void CatchService::catch10Times()
     qDebug()<<"["<<serviceName<<"]"<<tr("10 times catch started");
     for(int i = 0; i<10 && studentIdPool.count(); i++){
         rnum = QRandomGenerator::global()->bounded(0,studentIdPool.count());
-        qDebug()<<"["<<serviceName<<"]"<<tr("now student total:")<<nStudentNum;
         qDebug()<<"["<<serviceName<<"]"<<tr("make ")<<(i+1)<<tr(" time random number:")<<rnum;
         SelectStudentData catchData = makeCatchStudentData(studentIdPool[rnum],studentIdPool);
         nowSelectedStudentIdList.push_back(catchData);
@@ -164,15 +155,13 @@ void CatchService::catch10Times()
 void CatchService::catchMoreStart()
 {
     int rnum;
-    int nStudentNum;
 
-    nStudentNum = StudentService::getInstance()->getNowStudentNum();
-    if(!nStudentNum){
+    if(!StudentService::getInstance()->getNowStudentNum()){
         qDebug()<<"["<<serviceName<<"]"<<tr("no student");
         return;
     }
     if(!moreCatchflag){
-        studentIdPool = makeStudentIdPool(false);
+        studentIdPool = makeStudentIdPool(true);
         nowSelectedStudentIdList.clear();
         moreCatchflag = true;
         qDebug()<<"["<<serviceName<<"]"<<tr("more catch started");
@@ -182,7 +171,6 @@ void CatchService::catchMoreStart()
         return;
     }
     rnum = QRandomGenerator::global()->bounded(0,studentIdPool.count());
-    qDebug()<<"["<<serviceName<<"]"<<tr("now student total:")<<nStudentNum;
     qDebug()<<"["<<serviceName<<"]"<<tr("make")<<nowSelectedStudentIdList.count()+1<<tr("time random number:")<<rnum;
     SelectStudentData catchData = makeCatchStudentData(studentIdPool[rnum],studentIdPool);
     nowSelectedStudentIdList.push_back(catchData);

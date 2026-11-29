@@ -4,6 +4,8 @@
 #include "studentservice.h"
 #include "fileservice/fileservice.h"
 #include "catchservice/catchservice.h"
+#include "groupservice/groupservice.h"
+#include "catchnumberservice/catchnumberservice.h"
 
 StudentService::StudentService(QObject *parent)
     : BasicService{parent}
@@ -56,6 +58,8 @@ void StudentService::setNowClassIdWithOtherService(int classId)
     FileService::getInstance()->saveAllData();
     setNowClassId(classId);
     CatchService::getInstance()->afterChangeClass();
+    GroupService::getInstance()->afterChangeClass();
+    CatchNumberService::getInstance()->afterChangeClass();
 }
 
 int StudentService::setNowClassId(int classId)
@@ -138,7 +142,7 @@ const int StudentService::getNowStudentNum()
     return 0;
 }
 
-QList<int> StudentService::getNowStudentId(bool(*check)(StudentClass))
+QList<int> StudentService::getNowStudentId(std::function<bool(StudentClass)>check)
 {
     QList<int>list;
     for(int i = 0;i<studentList.count();i++){

@@ -37,6 +37,7 @@ private slots:
     void signalNowClassChangeSlot(int classId);
     void signalCatchStudentSlot(int pos,int studentId);
     void signalCatchStudentAddSlot(int studentId);
+    void signalLoadGoupSlot();
     void showNameSlot();
     void on_pushButton_clicked();
     void on_pushButton_4_clicked();

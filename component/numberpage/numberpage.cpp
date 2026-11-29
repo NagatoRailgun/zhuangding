@@ -10,6 +10,7 @@ NumberPage::NumberPage(QWidget *parent):
     initService();
     connectSignal();
     signalNowClassChangeSlot(serviceStudent->getNowClassId());
+    signalLoadGoupSlot();
 }
 
 NumberPage::~NumberPage()
@@ -27,6 +28,7 @@ void NumberPage::initService()
 void NumberPage::connectSignal()
 {
     connect(serviceStudent,SIGNAL(signalNowClassChange(int)),this,SLOT(signalNowClassChangeSlot(int)));
+    connect(serviceGroup,SIGNAL(signalLoadGoup(int,int)),this,SLOT(signalLoadGoupSlot()));
     connect(serviceCatchNumber,SIGNAL(signalCatchStudent(int,int)),this,SLOT(signalCatchStudentSlot(int,int)));
     connect(serviceCatchNumber,SIGNAL(signalCatchStudentAdd(int)),this,SLOT(signalCatchStudentAddSlot(int)));
     connect(&timer,SIGNAL(timeout()),this,SLOT(showNameSlot()));
@@ -62,18 +64,21 @@ void NumberPage::on_pushButton_clicked()
 void NumberPage::on_pushButton_4_clicked()
 {
     setStudent();
+    serviceCatchNumber->catch1TimeRepeatless();
 }
 
 
 void NumberPage::on_pushButton_2_clicked()
 {
     setStudent();
+    serviceCatchNumber->catch1TimeOfEachGroup();
 }
 
 
 void NumberPage::on_pushButton_3_clicked()
 {
     setStudent();
+    serviceCatchNumber->everyGroupCatch1Time();
 }
 
 void NumberPage::setStudent()
@@ -137,5 +142,17 @@ void NumberPage::signalCatchStudentAddSlot(int)
         }else{
             nameList[i]->setColor(false);
         }
+    }
+}
+
+void NumberPage::signalLoadGoupSlot()
+{
+    int groupNum = serviceGroup->getGroupNum();
+    int studentNum = serviceGroup->getStudentNum();
+    if(groupNum>0){
+        ui->lineEdit->setText(QString::number(groupNum));
+    }
+    if(studentNum>0){
+        ui->lineEdit_2->setText(QString::number(studentNum));
     }
 }

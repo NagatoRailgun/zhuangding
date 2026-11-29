@@ -15,12 +15,14 @@ public:
     void saveData();
     void saveOption();
     void saveCatch();
+    void saveGroup();
     void deleteCatch(int classId);
     bool checkDataFile();
     bool checkOptionFile();
     QByteArray loadData();
     QByteArray loadOption();
     QByteArray loadCatch();
+    QByteArray loadGroup();
     void saveAllData();
 private:
     static FileService * instance;
