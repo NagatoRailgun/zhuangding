@@ -80,7 +80,7 @@ void LoadService::loadExcel(QString className,QString path)
             qDebug()<<"["<<serviceName<<"]("<<j<<","<<i<<"):"<<cell->value();
             if(cellTitile->value().toString() == "学号" || cellTitile->value().toString() == "编号" || cellTitile->value().toString() == "ID"){
                 student.setStudentShowId(cell->value().toInt());
-            }else if(cellTitile->value().toString() == "姓名"){
+            }else if(cellTitile->value().toString() == "姓名"||cellTitile->value().toString() == "名字"){
                 student.setStudentName(cell->value().toString());
             }else if(cellTitile->value().toString() == "性别"){
                 if(cell->value().toString() == "男"){

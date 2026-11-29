@@ -147,6 +147,7 @@ target_link_libraries(zhuangding
     QXlsx::QXlsx)
 
 set_target_properties(zhuangding PROPERTIES
+    OUTPUT_NAME "Lucky One"
     MACOSX_BUNDLE_GUI_IDENTIFIER my.example.com
     MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
     MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}
