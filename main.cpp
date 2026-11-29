@@ -1,16 +1,17 @@
-#include "component/mainwindow/mainwindow.h"
-
-#ifdef _WIN32
-#include <windows.h>
-#endif
 #include <QApplication>
+#include <QTranslator>
+#include "component/mainwindow/mainwindow.h"
 
 int main(int argc, char *argv[])
 {
-#ifdef _WIN32
-    SetConsoleOutputCP(CP_UTF8);
-#endif
     QApplication a(argc, argv);
+    a.setWindowIcon(QIcon(":/image/img/icon.ico"));
+    QTranslator translator;
+    // 加载英文
+    if (translator.load(":/language/language/zhuangding_zh_CN.qm"))
+    {
+        a.installTranslator(&translator);
+    }
     MainWindow w;
     w.show();
     return a.exec();

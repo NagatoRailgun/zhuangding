@@ -96,6 +96,7 @@ background:#C4D2F7;</string>
             </property>
             <property name="styleSheet">
              <string notr="true">QPushButton{
+	image: url(:/image/img/student.png);
     border-radius: 8px;
     padding: 4px 4px;
     text-align: center;
@@ -110,6 +111,7 @@ QPushButton:hover {
     background-color: #cbcbcb;
 }
 QPushButton:checked {
+	image: url(:/image/img/student_w.png);
  	border: 2px solid #8470FF;
     background-color:  #8470FF;
 	color: white;
@@ -120,7 +122,7 @@ QPushButton:pressed {
 }</string>
             </property>
             <property name="text">
-             <string>C</string>
+             <string/>
             </property>
             <property name="checkable">
              <bool>true</bool>
@@ -146,6 +148,7 @@ QPushButton:pressed {
             </property>
             <property name="styleSheet">
              <string notr="true">QPushButton{
+	image: url(:/image/img/group.png);
     border-radius: 8px;
     padding: 4px 4px;
     text-align: center;
@@ -160,6 +163,7 @@ QPushButton:hover {
     background-color: #cbcbcb;
 }
 QPushButton:checked {
+	image: url(:/image/img/group_w.png);
  	border: 2px solid #8470FF;
     background-color:  #8470FF;
 	color: white;
@@ -170,7 +174,7 @@ QPushButton:pressed {
 }</string>
             </property>
             <property name="text">
-             <string>N</string>
+             <string/>
             </property>
             <property name="checkable">
              <bool>true</bool>
@@ -196,6 +200,7 @@ QPushButton:pressed {
             </property>
             <property name="styleSheet">
              <string notr="true">QPushButton{
+	image: url(:/image/img/excel.png);
     border-radius: 8px;
     padding: 4px 4px;
     text-align: center;
@@ -210,6 +215,7 @@ QPushButton:hover {
     background-color: #cbcbcb;
 }
 QPushButton:checked {
+	image: url(:/image/img/excel_w.png);
  	border: 2px solid #8470FF;
     background-color:  #8470FF;
 	color: white;
@@ -220,7 +226,7 @@ QPushButton:pressed {
 }</string>
             </property>
             <property name="text">
-             <string>L</string>
+             <string/>
             </property>
             <property name="checkable">
              <bool>true</bool>
@@ -246,6 +252,7 @@ QPushButton:pressed {
             </property>
             <property name="styleSheet">
              <string notr="true">QPushButton{
+	image: url(:/image/img/setting.png);
     border-radius: 8px;
     padding: 4px 4px;
     text-align: center;
@@ -260,6 +267,7 @@ QPushButton:hover {
     background-color: #cbcbcb;
 }
 QPushButton:checked {
+	image: url(:/image/img/setting_w.png);
  	border: 2px solid #8470FF;
     background-color:  #8470FF;
 	color: white;
@@ -270,7 +278,7 @@ QPushButton:pressed {
 }</string>
             </property>
             <property name="text">
-             <string>O</string>
+             <string/>
             </property>
             <property name="checkable">
              <bool>true</bool>
@@ -296,6 +304,7 @@ QPushButton:pressed {
             </property>
             <property name="styleSheet">
              <string notr="true">QPushButton{
+	image: url(:/image/img/table.png);
     border-radius: 8px;
     padding: 4px 4px;
     text-align: center;
@@ -310,6 +319,7 @@ QPushButton:hover {
     background-color: #cbcbcb;
 }
 QPushButton:checked {
+	image: url(:/image/img/table_w.png);
  	border: 2px solid #8470FF;
     background-color:  #8470FF;
 	color: white;
@@ -320,7 +330,7 @@ QPushButton:pressed {
 }</string>
             </property>
             <property name="text">
-             <string>H</string>
+             <string/>
             </property>
             <property name="checkable">
              <bool>true</bool>
@@ -510,6 +520,7 @@ border:0;</string>
                </property>
                <property name="styleSheet">
                 <string notr="true">QPushButton{
+	image: url(:/image/img/minus_w.png);
     border-radius:0;
     color: white;
     background-color: #6A5ACD;
@@ -545,6 +556,7 @@ QPushButton:pressed {
                </property>
                <property name="styleSheet">
                 <string notr="true">QPushButton{
+	image: url(:/image/img/close_w.png);
     border-radius:0;
     color: white;
     background-color: red;

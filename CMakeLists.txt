@@ -9,8 +9,14 @@ set(CMAKE_AUTORCC ON)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets)
-find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets)
+find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets LinguistTools)
+find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets LinguistTools)
+
+qt6_add_resources(QRC_FIRES image.qrc)
+set(TS_FILES
+    language/zhuangding_zh_CN.ts
+    language/zhuangding_en_US.ts
+)
 
 set(PROJECT_SOURCES
         main.cpp
@@ -94,6 +100,8 @@ set(PROJECT_SOURCES
         #选项设置类
         class/optionclass/optionclass.h
         class/optionclass/optionclass.cpp
+# Src File
+        ${QRC_FIRES}
 )
 
 include_directories(service)

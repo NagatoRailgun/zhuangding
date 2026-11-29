@@ -1,0 +1,23 @@
+<RCC>
+    <qresource prefix="/image">
+        <file>img/close.png</file>
+        <file>img/excel.png</file>
+        <file>img/group.png</file>
+        <file>img/minus.png</file>
+        <file>img/setting.png</file>
+        <file>img/student.png</file>
+        <file>img/close_w.png</file>
+        <file>img/excel_w.png</file>
+        <file>img/group_w.png</file>
+        <file>img/minus_w.png</file>
+        <file>img/setting_w.png</file>
+        <file>img/student_w.png</file>
+        <file>img/table_w.png</file>
+        <file>img/table.png</file>
+        <file>img/icon.ico</file>
+    </qresource>
+    <qresource prefix="/language">
+        <file>language/catchnumber_en_US.qm</file>
+        <file>language/zhuangding_zh_CN.qm</file>
+    </qresource>
+</RCC>
