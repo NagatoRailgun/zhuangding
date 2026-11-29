@@ -18,6 +18,10 @@ set(TS_FILES
     language/zhuangding_en_US.ts
 )
 
+if(WIN32)
+    set(APP_ICON_RC "${CMAKE_CURRENT_SOURCE_DIR}/app.rc")
+endif()
+
 set(PROJECT_SOURCES
         main.cpp
 # Component File
@@ -102,6 +106,8 @@ set(PROJECT_SOURCES
         class/optionclass/optionclass.cpp
 # Src File
         ${QRC_FIRES}
+# Rc File
+        ${APP_ICON_RC}
 )
 
 include_directories(service)
