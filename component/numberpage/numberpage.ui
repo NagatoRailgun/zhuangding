@@ -6,20 +6,20 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>640</width>
-    <height>540</height>
+    <width>290</width>
+    <height>440</height>
    </rect>
   </property>
   <property name="minimumSize">
    <size>
-    <width>640</width>
-    <height>540</height>
+    <width>290</width>
+    <height>440</height>
    </size>
   </property>
   <property name="maximumSize">
    <size>
-    <width>640</width>
-    <height>540</height>
+    <width>290</width>
+    <height>440</height>
    </size>
   </property>
   <property name="windowTitle">
@@ -57,207 +57,13 @@
        <number>1</number>
       </property>
       <item>
-       <widget class="QWidget" name="widget_3" native="true">
-        <property name="minimumSize">
-         <size>
-          <width>200</width>
-          <height>0</height>
-         </size>
-        </property>
-        <property name="maximumSize">
-         <size>
-          <width>200</width>
-          <height>16777215</height>
-         </size>
-        </property>
-        <property name="styleSheet">
-         <string notr="true"/>
-        </property>
-        <layout class="QVBoxLayout" name="verticalLayout_2">
-         <property name="leftMargin">
-          <number>0</number>
-         </property>
-         <property name="topMargin">
-          <number>0</number>
-         </property>
-         <property name="rightMargin">
-          <number>1</number>
-         </property>
-         <property name="bottomMargin">
-          <number>0</number>
-         </property>
-         <item>
-          <widget class="QScrollArea" name="scrollArea">
-           <property name="styleSheet">
-            <string notr="true">/* QScrollArea 本体 */
-QScrollArea {
-    border: none;
-    background-color: #ffffff;
-}
-QScrollArea#scrollAreaWidgetContents {
-    background: transparent;
-}
-QScrollArea &gt; QWidget &gt; QWidget {
-    background: transparent;
-}
-
-/* 垂直滚动条 */
-QScrollBar:vertical {
-    width: 8px;
-    background: #f0f0f0;
-    border-radius: 4px;
-    margin: 0px;
-}
-QScrollBar::handle:vertical {
-    background: #c8c8c8;
-    min-height: 20px;
-    border-radius: 4px;
-}
-QScrollBar::handle:vertical:hover {
-    background: #999999;
-}
-/* 隐藏上下箭头 */
-QScrollBar::sub-line:vertical,
-QScrollBar::add-line:vertical {
-    height: 0px;
-}
-QScrollBar::sub-page:vertical,
-QScrollBar::add-page:vertical {
-    background: none;
-}
-
-/* 水平滚动条 */
-QScrollBar:horizontal {
-    height: 8px;
-    background: #f0f0f0;
-    border-radius: 4px;
-    margin: 0px;
-}
-QScrollBar::handle:horizontal {
-    background: #c8c8c8;
-    min-width: 20px;
-    border-radius: 4px;
-}
-QScrollBar::handle:horizontal:hover {
-    background: #999999;
-}
-QScrollBar::sub-line:horizontal,
-QScrollBar::add-line:horizontal {
-    width: 0px;
-}
-QScrollBar::sub-page:horizontal,
-QScrollBar::add-page:horizontal {
-    background: none;
-}</string>
-           </property>
-           <property name="widgetResizable">
-            <bool>true</bool>
-           </property>
-           <widget class="QWidget" name="scrollAreaWidgetContents_2">
-            <property name="geometry">
-             <rect>
-              <x>0</x>
-              <y>0</y>
-              <width>199</width>
-              <height>476</height>
-             </rect>
-            </property>
-            <layout class="QVBoxLayout" name="verticalLayout_8">
-             <property name="spacing">
-              <number>0</number>
-             </property>
-             <property name="leftMargin">
-              <number>1</number>
-             </property>
-             <property name="topMargin">
-              <number>1</number>
-             </property>
-             <property name="rightMargin">
-              <number>1</number>
-             </property>
-             <property name="bottomMargin">
-              <number>1</number>
-             </property>
-             <item>
-              <widget class="QWidget" name="widget_6" native="true">
-               <property name="styleSheet">
-                <string notr="true">QScrollBar:vertical {
-    width:8px;
-    background:#f2f2f2;
-    margin:2px;
-}
-QScrollBar::handle:vertical {
-    background:#bbbbbb;
-    border-radius:4px;
-    min-height:20px;
-}
-QScrollBar::handle:vertical:hover {
-    background:#999999;
-}
-QScrollBar::sub-line:vertical,
-QScrollBar::add-line:vertical {
-    height:0px;
-}
-QScrollBar::up-arrow:vertical,
-QScrollBar::down-arrow:vertical {
-    width:0px;
-    height:0px;
-}
-QScrollBar::sub-page:vertical,
-QScrollBar::add-page:vertical {
-    background:transparent;
-}</string>
-               </property>
-               <layout class="QVBoxLayout" name="verticalLayout_7">
-                <property name="spacing">
-                 <number>0</number>
-                </property>
-                <property name="sizeConstraint">
-                 <enum>QLayout::SetMinimumSize</enum>
-                </property>
-                <property name="leftMargin">
-                 <number>0</number>
-                </property>
-                <property name="topMargin">
-                 <number>0</number>
-                </property>
-                <property name="rightMargin">
-                 <number>0</number>
-                </property>
-                <property name="bottomMargin">
-                 <number>0</number>
-                </property>
-               </layout>
-              </widget>
-             </item>
-             <item>
-              <spacer name="verticalSpacer_3">
-               <property name="orientation">
-                <enum>Qt::Vertical</enum>
-               </property>
-               <property name="sizeHint" stdset="0">
-                <size>
-                 <width>20</width>
-                 <height>471</height>
-                </size>
-               </property>
-              </spacer>
-             </item>
-            </layout>
-           </widget>
-          </widget>
-         </item>
-        </layout>
-       </widget>
-      </item>
-      <item>
        <widget class="QWidget" name="widget_4" native="true">
         <property name="styleSheet">
          <string notr="true"/>
         </property>
         <layout class="QVBoxLayout" name="verticalLayout_3">
          <property name="spacing">
-          <number>6</number>
+          <number>0</number>
          </property>
          <property name="leftMargin">
           <number>1</number>
@@ -324,7 +130,7 @@ QScrollBar::add-page:vertical {
               </property>
               <layout class="QVBoxLayout" name="verticalLayout_5">
                <property name="leftMargin">
-                <number>9</number>
+                <number>0</number>
                </property>
                <property name="topMargin">
                 <number>0</number>
@@ -373,7 +179,7 @@ QScrollBar::add-page:vertical {
                 <widget class="QLabel" name="label_2">
                  <property name="styleSheet">
                   <string notr="true">QLabel{
-	font-size:50px;
+	font-size:40px;
 	font-weight: bold;
 };</string>
                  </property>
@@ -382,6 +188,9 @@ QScrollBar::add-page:vertical {
                  </property>
                  <property name="alignment">
                   <set>Qt::AlignCenter</set>
+                 </property>
+                 <property name="wordWrap">
+                  <bool>true</bool>
                  </property>
                 </widget>
                </item>
@@ -461,6 +270,18 @@ QScrollBar::add-page:vertical {
             <item>
              <widget class="QWidget" name="widget_11" native="true">
               <layout class="QVBoxLayout" name="verticalLayout_6">
+               <property name="leftMargin">
+                <number>1</number>
+               </property>
+               <property name="topMargin">
+                <number>1</number>
+               </property>
+               <property name="rightMargin">
+                <number>1</number>
+               </property>
+               <property name="bottomMargin">
+                <number>1</number>
+               </property>
                <item>
                 <widget class="QWidget" name="widget_12" native="true">
                  <layout class="QHBoxLayout" name="horizontalLayout_7">
@@ -591,6 +412,185 @@ QScrollBar::add-page:vertical {
           </widget>
          </item>
          <item>
+          <widget class="QWidget" name="widget_6" native="true">
+           <layout class="QVBoxLayout" name="verticalLayout_9">
+            <property name="leftMargin">
+             <number>1</number>
+            </property>
+            <property name="topMargin">
+             <number>1</number>
+            </property>
+            <property name="rightMargin">
+             <number>1</number>
+            </property>
+            <property name="bottomMargin">
+             <number>1</number>
+            </property>
+            <item>
+             <widget class="QScrollArea" name="scrollArea">
+              <property name="styleSheet">
+               <string notr="true">/* QScrollArea 本体 */
+QScrollArea {
+    border: none;
+    background-color: #ffffff;
+}
+QScrollArea#scrollAreaWidgetContents {
+    background: transparent;
+}
+QScrollArea &gt; QWidget &gt; QWidget {
+    background: transparent;
+}
+
+/* 垂直滚动条 */
+QScrollBar:vertical {
+    width: 8px;
+    background: #f0f0f0;
+    border-radius: 4px;
+    margin: 0px;
+}
+QScrollBar::handle:vertical {
+    background: #c8c8c8;
+    min-height: 20px;
+    border-radius: 4px;
+}
+QScrollBar::handle:vertical:hover {
+    background: #999999;
+}
+/* 隐藏上下箭头 */
+QScrollBar::sub-line:vertical,
+QScrollBar::add-line:vertical {
+    height: 0px;
+}
+QScrollBar::sub-page:vertical,
+QScrollBar::add-page:vertical {
+    background: none;
+}
+
+/* 水平滚动条 */
+QScrollBar:horizontal {
+    height: 8px;
+    background: #f0f0f0;
+    border-radius: 4px;
+    margin: 0px;
+}
+QScrollBar::handle:horizontal {
+    background: #c8c8c8;
+    min-width: 20px;
+    border-radius: 4px;
+}
+QScrollBar::handle:horizontal:hover {
+    background: #999999;
+}
+QScrollBar::sub-line:horizontal,
+QScrollBar::add-line:horizontal {
+    width: 0px;
+}
+QScrollBar::sub-page:horizontal,
+QScrollBar::add-page:horizontal {
+    background: none;
+}</string>
+              </property>
+              <property name="widgetResizable">
+               <bool>true</bool>
+              </property>
+              <widget class="QWidget" name="scrollAreaWidgetContents_2">
+               <property name="geometry">
+                <rect>
+                 <x>0</x>
+                 <y>0</y>
+                 <width>283</width>
+                 <height>127</height>
+                </rect>
+               </property>
+               <layout class="QVBoxLayout" name="verticalLayout_8">
+                <property name="spacing">
+                 <number>0</number>
+                </property>
+                <property name="leftMargin">
+                 <number>1</number>
+                </property>
+                <property name="topMargin">
+                 <number>1</number>
+                </property>
+                <property name="rightMargin">
+                 <number>1</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>1</number>
+                </property>
+                <item>
+                 <widget class="QWidget" name="widget_13" native="true">
+                  <property name="styleSheet">
+                   <string notr="true">QScrollBar:vertical {
+    width:8px;
+    background:#f2f2f2;
+    margin:2px;
+}
+QScrollBar::handle:vertical {
+    background:#bbbbbb;
+    border-radius:4px;
+    min-height:20px;
+}
+QScrollBar::handle:vertical:hover {
+    background:#999999;
+}
+QScrollBar::sub-line:vertical,
+QScrollBar::add-line:vertical {
+    height:0px;
+}
+QScrollBar::up-arrow:vertical,
+QScrollBar::down-arrow:vertical {
+    width:0px;
+    height:0px;
+}
+QScrollBar::sub-page:vertical,
+QScrollBar::add-page:vertical {
+    background:transparent;
+}</string>
+                  </property>
+                  <layout class="QVBoxLayout" name="verticalLayout_7">
+                   <property name="spacing">
+                    <number>0</number>
+                   </property>
+                   <property name="sizeConstraint">
+                    <enum>QLayout::SetMinimumSize</enum>
+                   </property>
+                   <property name="leftMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="rightMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="bottomMargin">
+                    <number>0</number>
+                   </property>
+                  </layout>
+                 </widget>
+                </item>
+                <item>
+                 <spacer name="verticalSpacer_3">
+                  <property name="orientation">
+                   <enum>Qt::Vertical</enum>
+                  </property>
+                  <property name="sizeHint" stdset="0">
+                   <size>
+                    <width>20</width>
+                    <height>471</height>
+                   </size>
+                  </property>
+                 </spacer>
+                </item>
+               </layout>
+              </widget>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
           <spacer name="verticalSpacer">
            <property name="orientation">
             <enum>Qt::Vertical</enum>
@@ -614,16 +614,16 @@ QScrollBar::add-page:vertical {
      <property name="minimumSize">
       <size>
        <width>0</width>
-       <height>60</height>
+       <height>110</height>
       </size>
      </property>
      <property name="maximumSize">
       <size>
        <width>16777215</width>
-       <height>60</height>
+       <height>110</height>
       </size>
      </property>
-     <layout class="QHBoxLayout" name="horizontalLayout_2">
+     <layout class="QGridLayout" name="gridLayout">
       <property name="leftMargin">
        <number>1</number>
       </property>
@@ -636,8 +636,8 @@ QScrollBar::add-page:vertical {
       <property name="bottomMargin">
        <number>1</number>
       </property>
-      <item>
-       <widget class="QPushButton" name="pushButton">
+      <item row="1" column="3">
+       <widget class="QPushButton" name="pushButton_3">
         <property name="minimumSize">
          <size>
           <width>140</width>
@@ -676,55 +676,11 @@ QPushButton:pressed {
 }</string>
         </property>
         <property name="text">
-         <string>One Of Any</string>
+         <string>Every Goup Takes One</string>
         </property>
        </widget>
       </item>
-      <item>
-       <widget class="QPushButton" name="pushButton_4">
-        <property name="minimumSize">
-         <size>
-          <width>140</width>
-          <height>50</height>
-         </size>
-        </property>
-        <property name="maximumSize">
-         <size>
-          <width>140</width>
-          <height>50</height>
-         </size>
-        </property>
-        <property name="styleSheet">
-         <string notr="true">QPushButton{
-    border-radius: 8px;
-    text-align: center;
-    text-decoration: none;
-    background-color:  #6A5ACD;
-    color: white;
-    border: 1px solid #6A5ACD;
-}
-QPushButton:hover {
-    color: black;
-    border: 1px solid #cbcbcb;
-    background-color: #cbcbcb;
-}
-QPushButton:checked {
-    color: white;
-    background-color: #8470FF;
-	border: 1px solid #8470FF;
-}
-QPushButton:pressed {
-	color: white;
-    background-color: #8470FF;
-	border: 1px solid #8470FF;
-}</string>
-        </property>
-        <property name="text">
-         <string>One Repeatless</string>
-        </property>
-       </widget>
-      </item>
-      <item>
+      <item row="1" column="2">
        <widget class="QPushButton" name="pushButton_2">
         <property name="minimumSize">
          <size>
@@ -768,8 +724,8 @@ QPushButton:pressed {
         </property>
        </widget>
       </item>
-      <item>
-       <widget class="QPushButton" name="pushButton_3">
+      <item row="0" column="2">
+       <widget class="QPushButton" name="pushButton_4">
         <property name="minimumSize">
          <size>
           <width>140</width>
@@ -808,7 +764,51 @@ QPushButton:pressed {
 }</string>
         </property>
         <property name="text">
-         <string>Every Goup Takes One</string>
+         <string>One Repeatless</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="3">
+       <widget class="QPushButton" name="pushButton">
+        <property name="minimumSize">
+         <size>
+          <width>140</width>
+          <height>50</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>140</width>
+          <height>50</height>
+         </size>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QPushButton{
+    border-radius: 8px;
+    text-align: center;
+    text-decoration: none;
+    background-color:  #6A5ACD;
+    color: white;
+    border: 1px solid #6A5ACD;
+}
+QPushButton:hover {
+    color: black;
+    border: 1px solid #cbcbcb;
+    background-color: #cbcbcb;
+}
+QPushButton:checked {
+    color: white;
+    background-color: #8470FF;
+	border: 1px solid #8470FF;
+}
+QPushButton:pressed {
+	color: white;
+    background-color: #8470FF;
+	border: 1px solid #8470FF;
+}</string>
+        </property>
+        <property name="text">
+         <string>One Of Any</string>
         </property>
        </widget>
       </item>

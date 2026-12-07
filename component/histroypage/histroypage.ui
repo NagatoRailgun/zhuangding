@@ -6,20 +6,20 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>640</width>
-    <height>540</height>
+    <width>290</width>
+    <height>440</height>
    </rect>
   </property>
   <property name="minimumSize">
    <size>
-    <width>640</width>
-    <height>540</height>
+    <width>290</width>
+    <height>440</height>
    </size>
   </property>
   <property name="maximumSize">
    <size>
-    <width>640</width>
-    <height>540</height>
+    <width>290</width>
+    <height>440</height>
    </size>
   </property>
   <property name="windowTitle">
@@ -70,7 +70,7 @@
       </property>
       <item>
        <widget class="QWidget" name="widget_2" native="true">
-        <layout class="QHBoxLayout" name="horizontalLayout">
+        <layout class="QGridLayout" name="gridLayout">
          <property name="leftMargin">
           <number>1</number>
          </property>
@@ -83,17 +83,30 @@
          <property name="bottomMargin">
           <number>1</number>
          </property>
-         <item>
+         <item row="0" column="6">
+          <spacer name="horizontalSpacer">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item row="0" column="0">
           <widget class="QPushButton" name="pushButton_10">
            <property name="minimumSize">
             <size>
-             <width>100</width>
+             <width>80</width>
              <height>40</height>
             </size>
            </property>
            <property name="maximumSize">
             <size>
-             <width>100</width>
+             <width>80</width>
              <height>40</height>
             </size>
            </property>
@@ -135,66 +148,17 @@ QPushButton:pressed {
            </property>
           </widget>
          </item>
-         <item>
-          <widget class="QPushButton" name="pushButton_11">
-           <property name="minimumSize">
-            <size>
-             <width>100</width>
-             <height>40</height>
-            </size>
-           </property>
-           <property name="maximumSize">
-            <size>
-             <width>100</width>
-             <height>40</height>
-            </size>
-           </property>
-           <property name="styleSheet">
-            <string notr="true">QPushButton{
-    border-radius: 8px;
-    padding: 4px 4px;
-    text-align: center;
-    text-decoration: none;
-    margin: 4px 2px;
-    background-color: white;
-    color: black;
-    border: 1px solid #6A5ACD;
-}
-QPushButton:hover {
-    color: white;
-    background-color: #6A5ACD;
-}
-QPushButton:checked {
-    background-color: #6A5ACD;
-	color: white;
-}
-QPushButton:pressed {
-    background-color: #8470FF;
-	border: 1px solid #8470FF;
-}</string>
-           </property>
-           <property name="text">
-            <string>Male</string>
-           </property>
-           <property name="checkable">
-            <bool>true</bool>
-           </property>
-           <property name="autoExclusive">
-            <bool>true</bool>
-           </property>
-          </widget>
-         </item>
-         <item>
+         <item row="1" column="0">
           <widget class="QPushButton" name="pushButton_12">
            <property name="minimumSize">
             <size>
-             <width>100</width>
+             <width>80</width>
              <height>40</height>
             </size>
            </property>
            <property name="maximumSize">
             <size>
-             <width>100</width>
+             <width>80</width>
              <height>40</height>
             </size>
            </property>
@@ -233,17 +197,66 @@ QPushButton:pressed {
            </property>
           </widget>
          </item>
-         <item>
-          <widget class="QPushButton" name="pushButton_13">
+         <item row="1" column="1">
+          <widget class="QPushButton" name="pushButton_11">
            <property name="minimumSize">
             <size>
-             <width>100</width>
+             <width>80</width>
              <height>40</height>
             </size>
            </property>
            <property name="maximumSize">
             <size>
-             <width>100</width>
+             <width>80</width>
+             <height>40</height>
+            </size>
+           </property>
+           <property name="styleSheet">
+            <string notr="true">QPushButton{
+    border-radius: 8px;
+    padding: 4px 4px;
+    text-align: center;
+    text-decoration: none;
+    margin: 4px 2px;
+    background-color: white;
+    color: black;
+    border: 1px solid #6A5ACD;
+}
+QPushButton:hover {
+    color: white;
+    background-color: #6A5ACD;
+}
+QPushButton:checked {
+    background-color: #6A5ACD;
+	color: white;
+}
+QPushButton:pressed {
+    background-color: #8470FF;
+	border: 1px solid #8470FF;
+}</string>
+           </property>
+           <property name="text">
+            <string>Male</string>
+           </property>
+           <property name="checkable">
+            <bool>true</bool>
+           </property>
+           <property name="autoExclusive">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QPushButton" name="pushButton_13">
+           <property name="minimumSize">
+            <size>
+             <width>80</width>
+             <height>40</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>80</width>
              <height>40</height>
             </size>
            </property>
@@ -282,17 +295,17 @@ QPushButton:pressed {
            </property>
           </widget>
          </item>
-         <item>
+         <item row="0" column="2">
           <widget class="QPushButton" name="pushButton_14">
            <property name="minimumSize">
             <size>
-             <width>100</width>
+             <width>80</width>
              <height>40</height>
             </size>
            </property>
            <property name="maximumSize">
             <size>
-             <width>100</width>
+             <width>80</width>
              <height>40</height>
             </size>
            </property>
@@ -330,19 +343,6 @@ QPushButton:pressed {
             <bool>true</bool>
            </property>
           </widget>
-         </item>
-         <item>
-          <spacer name="horizontalSpacer">
-           <property name="orientation">
-            <enum>Qt::Horizontal</enum>
-           </property>
-           <property name="sizeHint" stdset="0">
-            <size>
-             <width>40</width>
-             <height>20</height>
-            </size>
-           </property>
-          </spacer>
          </item>
         </layout>
        </widget>

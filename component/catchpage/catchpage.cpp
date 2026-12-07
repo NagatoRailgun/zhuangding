@@ -1,7 +1,6 @@
 #include<QRandomGenerator>
 #include "catchpage.h"
 #include "ui_catchpage.h"
-#include "optionclass/optionclass.h"
 
 CatchPage::CatchPage(QWidget *parent):
     BasicPage(parent),
@@ -12,7 +11,6 @@ CatchPage::CatchPage(QWidget *parent):
     connectSignal();
     signalNowClassChangeSlot(serviceStudent->getNowClassId());
     signalCatchStudentAddSlot(-1);
-    showOptionSlot();
 }
 
 CatchPage::~CatchPage()
@@ -23,14 +21,12 @@ CatchPage::~CatchPage()
 void CatchPage::initService(){
     serviceCatch = CatchService::getInstance();
     serviceStudent = StudentService::getInstance();
-    serviceOption = OptionService::getInstance();
 }
 
 void CatchPage::connectSignal(){
     connect(serviceStudent,SIGNAL(signalNowClassChange(int)),this,SLOT(signalNowClassChangeSlot(int)));
     connect(serviceCatch,SIGNAL(signalCatchStudent(int,int)),this,SLOT(signalCatchStudentSlot(int,int)));
     connect(serviceCatch,SIGNAL(signalCatchStudentAdd(int)),this,SLOT(signalCatchStudentAddSlot(int)));
-    connect(serviceOption,SIGNAL(signalOptionChange()),this,SLOT(showOptionSlot()));
     connect(&timer,SIGNAL(timeout()),this,SLOT(showNameSlot()));
 }
 
@@ -101,33 +97,6 @@ void CatchPage::showNameSlot()
     StudentClass student = serviceStudent->getStudent(studentIdPool[rnum]);
     ui->label_5->setText(tr("No.")+QString::number(student.getStudentShowId())+tr(" "));
     ui->label_2->setText(student.getStudentName());
-}
-
-void CatchPage::showOptionSlot()
-{
-    OptionClass options = serviceOption->getOption();
-    if(options.getCountPriority() == OptionClass::PRIORITY_TYPE_ABLE){
-        ui->label_6->setText(tr("Count Priority:Able"));
-    }else if(options.getCountPriority() == OptionClass::PRIORITY_TYPE_DISABLE){
-        ui->label_6->setText(tr("Count Priority:Disable"));
-    }
-    if(options.getLevelPriority() == OptionClass::PRIORITY_TYPE_ABLE){
-        ui->label_15->setText(tr("Level Priority:Able"));
-    }else if(options.getLevelPriority() == OptionClass::PRIORITY_TYPE_DISABLE){
-        ui->label_15->setText(tr("Level Priority:Disable"));
-    }
-    if(options.getInheritRepeat() == OptionClass::INHERITREPEAT_TYPETYPE_ABLE){
-        ui->label_7->setText(tr("Selected Count: Inherit"));
-    }else if(options.getInheritRepeat() == OptionClass::INHERITREPEAT_TYPE_TYPE_DISABLE){
-        ui->label_7->setText(tr("Selected Count: Abandon"));
-    }
-    if(options.getGender() == OptionClass::GENDER_TYPE_ALL){
-        ui->label_8->setText(tr("Gender:All"));
-    }else if(options.getGender() == OptionClass::GENDER_TYPE_MALE){
-        ui->label_8->setText(tr("Gender:Male"));
-    }else if(options.getGender() == OptionClass::GENDER_TYPE_FEMALE){
-        ui->label_8->setText(tr("Gender:Female"));
-    }
 }
 
 void CatchPage::loadStudentName()

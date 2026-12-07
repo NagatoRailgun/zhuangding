@@ -6,20 +6,20 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>640</width>
-    <height>540</height>
+    <width>290</width>
+    <height>440</height>
    </rect>
   </property>
   <property name="minimumSize">
    <size>
-    <width>640</width>
-    <height>540</height>
+    <width>290</width>
+    <height>440</height>
    </size>
   </property>
   <property name="maximumSize">
    <size>
-    <width>640</width>
-    <height>540</height>
+    <width>290</width>
+    <height>440</height>
    </size>
   </property>
   <property name="windowTitle">
@@ -60,13 +60,13 @@
           <widget class="QWidget" name="widget_5" native="true">
            <property name="minimumSize">
             <size>
-             <width>200</width>
+             <width>80</width>
              <height>0</height>
             </size>
            </property>
            <property name="maximumSize">
             <size>
-             <width>200</width>
+             <width>80</width>
              <height>16777215</height>
             </size>
            </property>
@@ -87,13 +87,13 @@
              <widget class="QLabel" name="label">
               <property name="minimumSize">
                <size>
-                <width>200</width>
+                <width>0</width>
                 <height>0</height>
                </size>
               </property>
               <property name="maximumSize">
                <size>
-                <width>200</width>
+                <width>16777215</width>
                 <height>16777215</height>
                </size>
               </property>
@@ -102,6 +102,9 @@
               </property>
               <property name="alignment">
                <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+              </property>
+              <property name="wordWrap">
+               <bool>true</bool>
               </property>
              </widget>
             </item>
@@ -163,13 +166,13 @@
           <widget class="QWidget" name="widget_13" native="true">
            <property name="minimumSize">
             <size>
-             <width>200</width>
+             <width>80</width>
              <height>0</height>
             </size>
            </property>
            <property name="maximumSize">
             <size>
-             <width>200</width>
+             <width>80</width>
              <height>16777215</height>
             </size>
            </property>
@@ -188,11 +191,26 @@
             </property>
             <item>
              <widget class="QLabel" name="label_5">
+              <property name="minimumSize">
+               <size>
+                <width>0</width>
+                <height>0</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>16777215</width>
+                <height>16777215</height>
+               </size>
+              </property>
               <property name="text">
                <string>Gender Range:</string>
               </property>
               <property name="alignment">
                <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+              </property>
+              <property name="wordWrap">
+               <bool>true</bool>
               </property>
              </widget>
             </item>
@@ -201,7 +219,7 @@
          </item>
          <item>
           <widget class="QWidget" name="widget_14" native="true">
-           <layout class="QHBoxLayout" name="horizontalLayout_13">
+           <layout class="QGridLayout" name="gridLayout">
             <property name="leftMargin">
              <number>0</number>
             </property>
@@ -214,17 +232,17 @@
             <property name="bottomMargin">
              <number>0</number>
             </property>
-            <item>
+            <item row="0" column="0">
              <widget class="QPushButton" name="pushButton_10">
               <property name="minimumSize">
                <size>
-                <width>100</width>
+                <width>80</width>
                 <height>40</height>
                </size>
               </property>
               <property name="maximumSize">
                <size>
-                <width>100</width>
+                <width>80</width>
                 <height>40</height>
                </size>
               </property>
@@ -263,17 +281,17 @@ QPushButton:pressed {
               </property>
              </widget>
             </item>
-            <item>
+            <item row="0" column="1">
              <widget class="QPushButton" name="pushButton_8">
               <property name="minimumSize">
                <size>
-                <width>100</width>
+                <width>80</width>
                 <height>40</height>
                </size>
               </property>
               <property name="maximumSize">
                <size>
-                <width>100</width>
+                <width>80</width>
                 <height>40</height>
                </size>
               </property>
@@ -312,17 +330,30 @@ QPushButton:pressed {
               </property>
              </widget>
             </item>
-            <item>
+            <item row="0" column="3">
+             <spacer name="horizontalSpacer_4">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>40</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item row="1" column="0">
              <widget class="QPushButton" name="pushButton_9">
               <property name="minimumSize">
                <size>
-                <width>100</width>
+                <width>80</width>
                 <height>40</height>
                </size>
               </property>
               <property name="maximumSize">
                <size>
-                <width>100</width>
+                <width>80</width>
                 <height>40</height>
                </size>
               </property>
@@ -361,19 +392,6 @@ QPushButton:pressed {
               </property>
              </widget>
             </item>
-            <item>
-             <spacer name="horizontalSpacer_4">
-              <property name="orientation">
-               <enum>Qt::Horizontal</enum>
-              </property>
-              <property name="sizeHint" stdset="0">
-               <size>
-                <width>40</width>
-                <height>20</height>
-               </size>
-              </property>
-             </spacer>
-            </item>
            </layout>
           </widget>
          </item>
@@ -397,6 +415,18 @@ QPushButton:pressed {
          </property>
          <item>
           <widget class="QWidget" name="widget_9" native="true">
+           <property name="minimumSize">
+            <size>
+             <width>80</width>
+             <height>0</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>80</width>
+             <height>16777215</height>
+            </size>
+           </property>
            <layout class="QHBoxLayout" name="horizontalLayout_8">
             <property name="leftMargin">
              <number>0</number>
@@ -414,21 +444,27 @@ QPushButton:pressed {
              <widget class="QLabel" name="label_3">
               <property name="minimumSize">
                <size>
-                <width>200</width>
+                <width>0</width>
                 <height>0</height>
                </size>
               </property>
               <property name="maximumSize">
                <size>
-                <width>200</width>
+                <width>16777215</width>
                 <height>16777215</height>
                </size>
               </property>
               <property name="text">
                <string>‌Inherit Select Count:</string>
               </property>
+              <property name="scaledContents">
+               <bool>true</bool>
+              </property>
               <property name="alignment">
                <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+              </property>
+              <property name="wordWrap">
+               <bool>true</bool>
               </property>
              </widget>
             </item>
@@ -454,13 +490,13 @@ QPushButton:pressed {
              <widget class="QPushButton" name="pushButton_6">
               <property name="minimumSize">
                <size>
-                <width>100</width>
+                <width>80</width>
                 <height>40</height>
                </size>
               </property>
               <property name="maximumSize">
                <size>
-                <width>100</width>
+                <width>808</width>
                 <height>40</height>
                </size>
               </property>
@@ -503,13 +539,13 @@ QPushButton:pressed {
              <widget class="QPushButton" name="pushButton_7">
               <property name="minimumSize">
                <size>
-                <width>100</width>
+                <width>80</width>
                 <height>40</height>
                </size>
               </property>
               <property name="maximumSize">
                <size>
-                <width>100</width>
+                <width>808</width>
                 <height>40</height>
                </size>
               </property>
@@ -584,6 +620,18 @@ QPushButton:pressed {
          </property>
          <item>
           <widget class="QWidget" name="widget_7" native="true">
+           <property name="minimumSize">
+            <size>
+             <width>80</width>
+             <height>0</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>80</width>
+             <height>16777215</height>
+            </size>
+           </property>
            <layout class="QHBoxLayout" name="horizontalLayout_6">
             <property name="leftMargin">
              <number>0</number>
@@ -601,13 +649,13 @@ QPushButton:pressed {
              <widget class="QLabel" name="label_2">
               <property name="minimumSize">
                <size>
-                <width>200</width>
+                <width>0</width>
                 <height>0</height>
                </size>
               </property>
               <property name="maximumSize">
                <size>
-                <width>200</width>
+                <width>16777215</width>
                 <height>16777215</height>
                </size>
               </property>
@@ -616,6 +664,9 @@ QPushButton:pressed {
               </property>
               <property name="alignment">
                <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+              </property>
+              <property name="wordWrap">
+               <bool>true</bool>
               </property>
              </widget>
             </item>
@@ -641,13 +692,13 @@ QPushButton:pressed {
              <widget class="QPushButton" name="pushButton_4">
               <property name="minimumSize">
                <size>
-                <width>100</width>
+                <width>80</width>
                 <height>40</height>
                </size>
               </property>
               <property name="maximumSize">
                <size>
-                <width>100</width>
+                <width>80</width>
                 <height>40</height>
                </size>
               </property>
@@ -690,13 +741,13 @@ QPushButton:pressed {
              <widget class="QPushButton" name="pushButton_3">
               <property name="minimumSize">
                <size>
-                <width>100</width>
+                <width>80</width>
                 <height>40</height>
                </size>
               </property>
               <property name="maximumSize">
                <size>
-                <width>100</width>
+                <width>80</width>
                 <height>40</height>
                </size>
               </property>
@@ -771,6 +822,18 @@ QPushButton:pressed {
          </property>
          <item>
           <widget class="QWidget" name="widget_16" native="true">
+           <property name="minimumSize">
+            <size>
+             <width>80</width>
+             <height>0</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>80</width>
+             <height>16777215</height>
+            </size>
+           </property>
            <layout class="QHBoxLayout" name="horizontalLayout_15">
             <property name="leftMargin">
              <number>0</number>
@@ -788,13 +851,13 @@ QPushButton:pressed {
              <widget class="QLabel" name="label_4">
               <property name="minimumSize">
                <size>
-                <width>200</width>
+                <width>0</width>
                 <height>0</height>
                </size>
               </property>
               <property name="maximumSize">
                <size>
-                <width>200</width>
+                <width>16777215</width>
                 <height>16777215</height>
                </size>
               </property>
@@ -803,6 +866,9 @@ QPushButton:pressed {
               </property>
               <property name="alignment">
                <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+              </property>
+              <property name="wordWrap">
+               <bool>true</bool>
               </property>
              </widget>
             </item>
@@ -828,13 +894,13 @@ QPushButton:pressed {
              <widget class="QPushButton" name="pushButton_12">
               <property name="minimumSize">
                <size>
-                <width>100</width>
+                <width>80</width>
                 <height>40</height>
                </size>
               </property>
               <property name="maximumSize">
                <size>
-                <width>100</width>
+                <width>80</width>
                 <height>40</height>
                </size>
               </property>
@@ -877,13 +943,13 @@ QPushButton:pressed {
              <widget class="QPushButton" name="pushButton_5">
               <property name="minimumSize">
                <size>
-                <width>100</width>
+                <width>80</width>
                 <height>40</height>
                </size>
               </property>
               <property name="maximumSize">
                <size>
-                <width>100</width>
+                <width>80</width>
                 <height>40</height>
                </size>
               </property>
@@ -986,7 +1052,7 @@ QPushButton:pressed {
           <widget class="QPushButton" name="pushButton">
            <property name="minimumSize">
             <size>
-             <width>180</width>
+             <width>100</width>
              <height>40</height>
             </size>
            </property>
@@ -1029,7 +1095,7 @@ QPushButton:pressed {
           <widget class="QPushButton" name="pushButton_2">
            <property name="minimumSize">
             <size>
-             <width>180</width>
+             <width>100</width>
              <height>40</height>
             </size>
            </property>

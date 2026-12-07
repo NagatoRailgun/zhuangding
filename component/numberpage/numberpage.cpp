@@ -130,8 +130,8 @@ void NumberPage::signalCatchStudentAddSlot(int)
         i--;
     }
     for(int i = data.count()-1; i>=0; i--){
-        CatchNameWidget * nameWidget = new CatchNameWidget(ui->widget_6);
-        ui->widget_6->layout()->addWidget(nameWidget);
+        CatchNameWidget * nameWidget = new CatchNameWidget(ui->widget_13);
+        ui->widget_13->layout()->addWidget(nameWidget);
         nameWidget->setName(data[i].name);
         nameWidget->setChance(data[i].chance);
         nameList.push_back(nameWidget);
